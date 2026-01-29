@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Package Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+          .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: blue;
+    padding: 1rem 2rem;
+    
+}
+
+.logo {
+    color: rgb(248, 245, 245);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: rgb(245, 243, 243);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+        
+        .features {
+            padding: 5rem 5%;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(13, 110, 253, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #333;
+            font-size: 2.5rem;
+        }
+        p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        .hero {
+            background-image: url('plane.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+         .tours {
+            padding: 5rem 5%;
+            background-color: #f1f5f9;
+        }
+        
+        .tours-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            perspective: 1000px;
+        }
+        
+        .tour-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.5s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .tour-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+        }
+        
+        .tour-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tour-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .tour-card:hover .tour-image img {
+            transform: scale(1.1);
+        }
+        
+        .tour-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .tour-content {
+            padding: 1.5rem;
+        }
+        
+        .tour-content h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .tour-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .tour-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        
+        .tour-price span {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: normal;
+        }
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #070707;
+        }
+        p {
+            text-align: center;
+            color: #130f0f;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .btn {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+            width: 50%;
+            margin-right: 30px;
+            
+        }
+body {
+  font-family: "Lato", sans-serif;
+  transition: background-color .5s;
+}
+
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidenav a:hover {
+  color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+#main {
+  transition: margin-left .5s;
+  padding: 16px;
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+.style {
+  font-family: Arial, sans-serif;
+  color: #333;
+  text-align: center;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div id="mySidenav" class="sidenav">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+    <a href="home.html">Home</a>
+  <a href="packages.html">Package</a>
+  <a href="Features.html">Features</a>
+  <a href="booking.php">booking</a>
+  <a href="contact.html">Contact us</a>
+</div>
+
+<div id="main">
+  <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
+
+
+<script>
+function openNav() {
+  document.getElementById("mySidenav").style.width = "250px";
+  document.getElementById("main").style.marginLeft = "250px";
+  document.body.style.backgroundColor = "rgba(0,0,0,0.4)";
+}
+
+function closeNav() {
+  document.getElementById("mySidenav").style.width = "0";
+  document.getElementById("main").style.marginLeft= "0";
+  document.body.style.backgroundColor = "white";
+}
+</script>
+
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Explore the World with Us</h1>
+            <p>Find the perfect travel package tailored just for you.</p>
+            <a href="#packages" class="btn">View Packages</a>
+        </div>
+        <styyle="background-image: url('plane.jpg');"></style>
+    </section>
+    <section>
+        <section class="features" id="features">
+        <div class="section-title">
+            <h2>Why Choose Us</h2>
+            <p>We provide the best travel experiences with our premium services and expert guides</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-globe"></i>
+                    <img src="s1.PNG" alt="Globe Icon">
+                </div>
+                <h3>Worldwide Tours</h3>
+                <p>Explore hundreds of destinations across all continents with our diverse tour packages.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-hotel"></i>
+                    <img src="s2.PNG" alt="Hotel Icon">
+                </div>
+                <h3>Luxury Stays</h3>
+                <p>Enjoy comfortable and premium accommodations at our partner hotels and resorts.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                    <img src="s3.PNG" alt="Support Icon">
+                </div>
+                <h3>24/7 Support</h3>
+                <p>Our customer service team is available round the clock to assist you during your journey.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-route"></i>
+                    <img src="s4.PNG" alt="Guided Tours Icon">
+                </div>
+                <h3>Expert Guides</h3>
+                <p>Learn from our experienced guides who know all the hidden gems at each destination.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                    <img src="s5.PNG" alt="Insurance Icon">
+                </div>
+                <h3>Travel Insurance</h3>
+                <p>All our packages include comprehensive travel insurance for your peace of mind.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-coins"></i>
+                    <img src="s6.PNG" alt="Best Prices Icon">
+                </div>
+                <h3>Best Prices</h3>
+                <p>Get the best value for your money with our competitive pricing and special offers.</p>
+            </div>
+        </div>
+    </section>
+    </section>
+
+   <section>
+ <section class="tours" id="tours">
+        <div class="section-title">
+            <h2>Popular Tour Packages</h2>
+            <p>Discover our most sought-after travel experiences from around the world</p>
+            <br>
+        </div>
+        
+        <div class="tours-container">
+            <div class="tour-card">
+                <div class="tour-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5d953f8a-0f7f-47fc-ba50-319603b34502.png" alt="Sunset over Santorini with white-washed buildings and blue domes overlooking the Aegean Sea">
+                    <div class="tour-badge">Best Seller</div>
+                </div>
+                <div class="tour-content">
+                    <h3>Greek Island Hopping</h3>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-calendar-alt"></i> 7 Days</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Greece</span>
+                    </div>
+                    <p>Explore the stunning islands of Santorini, Mykonos, and Crete with this unforgettable package.</p>
+                    <div class="tour-price">$1,299 <span>/ person</span></div>
+                    <button class="btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="tour-card">
+                <div class="tour-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2749e4cc-cdf6-4d28-a561-5029a9d32df8.png" alt="Balinese rice terraces with lush green vegetation and tropical palm trees under a blue sky">
+                    <div class="tour-badge">Limited Time</div>
+                </div>
+                <div class="tour-content">
+                    <h3>Bali Adventure</h3>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-calendar-alt"></i> 10 Days</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Indonesia</span>
+                    </div>
+                    <p>Experience Bali's majestic temples, lush jungles, and pristine beaches in this once-in-a-lifetime adventure.</p>
+                    <div class="tour-price">$1,599 <span>/ person</span></div>
+                      <button class="btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="tour-card">
+                <div class="tour-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9a4bcadc-c1f7-4244-9eda-d9182f7f9b14.png" alt="African safari with elephants walking across the savanna at sunset in Kenya">
+                    <div class="tour-badge">Family Friendly</div>
+                </div>
+                <div class="tour-content">
+                    <h3>Kenyan Safari</h3>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-calendar-alt"></i> 8 Days</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Kenya</span>
+                    </div>
+                    <p>Witness the majestic wildlife of Africa including lions, elephants, and giraffes in their natural habitat.</p>
+                    <div class="tour-price">$2,199 <span>/ person</span></div>
+                      <button class="btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="tour-card">
+                <div class="tour-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/930e3995-0c72-4010-882d-7b529672cfac.png" alt="Japanese cherry blossoms in full bloom with Mount Fuji in the background">
+                    <div class="tour-badge">Seasonal</div>
+                </div>
+                <div class="tour-content">
+                    <h3>Japanese Spring</h3>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-calendar-alt"></i> 12 Days</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Japan</span>
+                    </div>
+                    <p>Experience the magical cherry blossom season while exploring Tokyo, Kyoto, and Osaka.</p>
+                    <div class="tour-price">$2,499 <span>/ person</span></div>
+                    <button class="btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="tour-card">
+                <div class="tour-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b1ab7ea9-156b-451b-a439-ac0c76bb6647.png" alt="Swiss Alps with snow-capped mountains, green valleys, and a picturesque chalet">
+                    <div class="tour-badge">New</div>
+                </div>
+                <div class="tour-content">
+                    <h3>Swiss Alps Explorer</h3>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-calendar-alt"></i> 9 Days</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Switzerland</span>
+                    </div>
+                    <p>Discover the breathtaking beauty of the Swiss Alps with scenic train rides and mountain excursions.</p>
+                    <div class="tour-price">$1,899 <span>/ person</span></div>
+                    <button class="btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="tour-card">
+                <div class="tour-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7f86e3da-2147-46eb-a2b3-101b4584f51c.png" alt="Grand Canyon panoramic view with orange rock formations under a clear blue Arizona sky">
+                    <div class="tour-badge">Adventure</div>
+                </div>
+                <div class="tour-content">
+                    <h3>American Southwest</h3>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-calendar-alt"></i> 14 Days</span>
+                        <span><i class="fas fa-map-marker-alt"></i> USA</span>
+                    </div>
+                    <p>Explore the natural wonders of the Grand Canyon, Zion National Park, and Monument Valley.</p>
+                    <div class="tour-price">$1,799 <span>/ person</span></div>
+                    <button class="btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+</section>
+        <div class="seemore">
+        <a href="packages.html" class="more">See More Packages</a>
+        </div>
+        
+    </section>
+    <footer>
+        <p>© 2025 TravelGo. All Rights Reserved.</p>
+    </footer>
+</div>
+</body>
+</html>
